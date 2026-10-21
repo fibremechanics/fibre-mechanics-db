@@ -60,6 +60,36 @@ body{font-family:system-ui,sans-serif;font-size:14px;color:#1a1a1a;background:#f
 .proj-act.del:hover{border-color:#c0392b;color:#c0392b;background:#fff5f5;}
 .proj-act:focus-visible{outline:2px solid #f07020;outline-offset:1px;}
 .picker-empty{grid-column:1/-1;font-size:13px;color:#888;padding:6px 0;}
+/* Project list (front page) */
+.picker-list{padding:14px 22px 22px;overflow-x:auto;}
+.proj-table{width:100%;border-collapse:collapse;font-size:13px;background:#fff;border:1px solid #e0e0e0;border-radius:8px;}
+.proj-table th{background:#f7f7f5;color:#666;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:8px 13px;text-align:left;border-bottom:1px solid #e0e0e0;white-space:nowrap;}
+.proj-table td{padding:9px 13px;border-bottom:1px solid #f0f0f0;vertical-align:middle;}
+.proj-table tbody tr{cursor:pointer;}
+.proj-table tbody tr:hover td{background:#fff8f3;}
+.proj-table tr:last-child td{border-bottom:none;}
+.proj-table td.num{text-align:right;font-variant-numeric:tabular-nums;width:1%;white-space:nowrap;}
+.proj-table th.num{text-align:right;}
+.proj-row-name{font-weight:600;color:#1a1a1a;}
+.proj-row-desc{font-size:12px;color:#888;margin-top:2px;}
+.proj-row-acts{white-space:nowrap;text-align:right;width:1%;}
+/* Click-to-sort column headings */
+th.sortable{cursor:pointer;user-select:none;}
+th.sortable:hover{color:#f07020;}
+th.sortable .sort-arrow{display:inline-block;width:10px;margin-left:4px;color:#f07020;font-size:10px;}
+th.sortable.sorted{color:#333;}
+/* Field help (i) and SHEQ index link */
+.help-btn{background:none;border:none;cursor:pointer;color:#f07020;font-size:14px;line-height:1;padding:0 2px;margin-left:4px;vertical-align:middle;font-family:inherit;text-transform:none;}
+.help-btn:hover,.help-btn[aria-expanded="true"]{color:#c85810;}
+.help-btn:focus-visible{outline:2px solid #f07020;outline-offset:1px;border-radius:3px;}
+.help-text{display:none;background:#fff8f3;border:1px solid #f0d0b0;border-left:3px solid #f07020;border-radius:6px;padding:9px 12px;margin:2px 0 7px;font-size:12.5px;line-height:1.55;color:#333;text-transform:none;letter-spacing:0;font-weight:400;}
+.help-text.open{display:block;}
+.help-text p{margin:0 0 6px;}
+.help-text p:last-child{margin-bottom:0;}
+.help-text ol,.help-text ul{margin:4px 0 6px 18px;padding:0;}
+.help-text a{color:#c85810;}
+.sheq-link{margin-left:8px;font-size:11px;font-weight:500;color:#f07020;text-transform:none;letter-spacing:0;text-decoration:none;white-space:nowrap;}
+.sheq-link:hover{text-decoration:underline;}
 .del-warn{background:#fff5f5;border:1px solid #e8a0a0;border-radius:6px;padding:10px 12px;font-size:13px;color:#8a2a1f;line-height:1.5;}
 .del-summary{font-size:13px;line-height:1.7;margin-bottom:12px;}
 .new-proj-card{border:1px dashed #f0b080;border-radius:8px;padding:16px;cursor:pointer;background:#fff8f3;display:flex;align-items:center;gap:10px;color:#f07020;font-size:13px;font-weight:500;}
@@ -186,8 +216,8 @@ body{font-family:system-ui,sans-serif;font-size:14px;color:#1a1a1a;background:#f
 .ps-page{font-family:Arial,sans-serif;font-size:8.5pt;color:#000;width:100%;min-height:277mm;display:flex;flex-direction:column;border:1.5px solid #000;margin-bottom:0;}
 .ps-header{display:flex;border-bottom:1.5px solid #000;}
 .ps-logo-cell{background:#222;color:#fff;padding:6px 9px;min-width:165px;max-width:165px;display:flex;flex-direction:column;justify-content:center;border-right:1.5px solid #000;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
-.ps-logo-main{font-size:11pt;font-weight:700;line-height:1.2;}
-.ps-logo-sub{font-size:7pt;margin-top:2px;}
+.ps-logo-main{font-size:8.5pt;font-weight:700;line-height:1.2;}
+.ps-logo-sub{font-size:6pt;margin-top:1px;}
 .ps-header-fields{flex:1;display:flex;flex-direction:column;}
 .ps-hf-row{display:flex;flex:1;}
 .ps-hf{flex:1;border-right:1px solid #000;padding:3px 5px;display:flex;flex-direction:column;justify-content:space-between;}
@@ -204,6 +234,8 @@ body{font-family:system-ui,sans-serif;font-size:14px;color:#1a1a1a;background:#f
 .ps-rl2{background:#555;color:#fff;padding:3px 6px;font-size:7.5pt;font-weight:600;display:flex;align-items:center;border-right:1px solid #999;border-left:1px solid #999;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
 .ps-rv{padding:3px 6px;font-size:8pt;display:flex;align-items:center;}
 .ps-rv.bold{font-weight:600;}
+.ps-rv.ca{font-size:11pt;font-weight:700;}
+.ps-rl.ca{font-size:8.5pt;}
 .ps-briefing{text-align:center;padding:5px 10px;border-top:1px solid #ccc;border-bottom:1px solid #ccc;font-size:8pt;background:#f5f5f5;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
 .ps-sh{background:#555;color:#fff;padding:3px 6px;font-size:7.5pt;font-weight:600;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
 .ps-special{padding:4px 6px;font-size:8pt;font-style:italic;border-bottom:1px solid #ccc;min-height:18px;}
@@ -277,7 +309,7 @@ body{font-family:system-ui,sans-serif;font-size:14px;color:#1a1a1a;background:#f
   <div id="screen-picker" style="display:none;">
     <div class="picker-header"><h2>All projects</h2><div class="picker-tools"><select id="proj-filter" class="proj-filter" onchange="renderPicker()" aria-label="Filter by project number"><option value="">All projects</option></select><button class="btn btn-primary" onclick="openNewProject()">+ New project</button></div></div>
     <div class="proj-loading" id="picker-loading"><div class="spinner"></div>Loading projects…</div>
-    <div class="picker-grid" id="picker-grid" style="display:none;"></div>
+    <div class="picker-list" id="picker-grid" style="display:none;"></div>
   </div>
 
   <!-- PROJECT WORKSPACE -->
@@ -328,9 +360,9 @@ body{font-family:system-ui,sans-serif;font-size:14px;color:#1a1a1a;background:#f
 
         <div class="sh">Risk &amp; compliance</div>
         <div class="fg">
-          <div class="field full"><label>Relevant risk assessments</label><input id="f-ra" type="text" placeholder="RA 002, RA 003, RA 004…"></div>
-          <div class="field full"><label>Relevant COSHH documents</label><input id="f-coshh" type="text" placeholder="COSHH 4,7,9"></div>
-          <div class="field full"><label>Relevant standard operating procedures</label><input id="f-sop" type="text" placeholder="SOP 1,7, 8, 8"></div>
+          <div class="field full"><label>Relevant risk assessments<a class="sheq-link" href="#" onclick="openSheqIndex(event)" title="Open 4-PC-100 SHEQ Task sheet Index (Rev A) in a new tab">4-PC-100 SHEQ Index &#8599;</a></label><input id="f-ra" type="text" placeholder="RA 002, RA 003, RA 004…"></div>
+          <div class="field full"><label>Relevant COSHH documents<a class="sheq-link" href="#" onclick="openSheqIndex(event)" title="Open 4-PC-100 SHEQ Task sheet Index (Rev A) in a new tab">4-PC-100 SHEQ Index &#8599;</a></label><input id="f-coshh" type="text" placeholder="COSHH 4,7,9"></div>
+          <div class="field full"><label>Relevant standard operating procedures<a class="sheq-link" href="#" onclick="openSheqIndex(event)" title="Open 4-PC-100 SHEQ Task sheet Index (Rev A) in a new tab">4-PC-100 SHEQ Index &#8599;</a></label><input id="f-sop" type="text" placeholder="SOP 1,7, 8, 8"></div>
           <div class="field"><label>Task sheets to be completed before starting work</label><input id="f-prereq" type="text" placeholder="22"></div>
           <div class="field"><label>Required cure schedule</label><input id="f-cure" type="text" placeholder="Program 23"></div>
         </div>
@@ -446,7 +478,7 @@ body{font-family:system-ui,sans-serif;font-size:14px;color:#1a1a1a;background:#f
       <div id="rec-loading" style="display:none;" class="empty"><div class="spinner"></div></div>
       <div style="overflow-x:auto;">
         <table class="rec-table"><thead><tr>
-          <th>Doc number</th><th>Operation</th><th>Author</th><th>Finish</th><th>Doc status</th><th>Issue status</th><th></th>
+          <th class="sortable" data-sort="docNum" onclick="setSort('records','docNum')">Doc number<span class="sort-arrow"></span></th><th class="sortable" data-sort="opDesc" onclick="setSort('records','opDesc')">Operation<span class="sort-arrow"></span></th><th class="sortable" data-sort="author" onclick="setSort('records','author')">Author<span class="sort-arrow"></span></th><th class="sortable" data-sort="finishDate" onclick="setSort('records','finishDate')">Finish<span class="sort-arrow"></span></th><th class="sortable" data-sort="status" onclick="setSort('records','status')">Doc status<span class="sort-arrow"></span></th><th class="sortable" data-sort="issue" onclick="setSort('records','issue')">Issue status<span class="sort-arrow"></span></th><th></th>
         </tr></thead><tbody id="rec-body"></tbody></table>
         <div class="empty" id="rec-empty" style="display:none;"><div class="empty-icon">&#x1F4CB;</div><div class="empty-title">No records yet</div></div>
       </div>
@@ -609,14 +641,39 @@ body{font-family:system-ui,sans-serif;font-size:14px;color:#1a1a1a;background:#f
 <div id="print-sheet"></div>
 
 <script>
-const APP_VERSION = '1.3.1';
+const APP_VERSION = '1.5.0';
 const SHARED_FOLDER_ID  = '1MoCgykHoxvkCT-PNgoxxqtkAz6Q-ovTL';
 const SHARED_INDEX_ID   = '1G4hRf6LlYqDh_fpTgYKuK2OexpByRQ1z';
-const BUILD_DATE = '2 Oct 2026';
+const BUILD_DATE = '21 Oct 2026';
 document.addEventListener('DOMContentLoaded',()=>{ const v=document.getElementById('app-ver'),d=document.getElementById('app-date'); if(v) v.textContent='v'+APP_VERSION; if(d) d.textContent=BUILD_DATE; });
 
+/* ── SHEQ Task sheet Index ──
+   Linked from the Risk assessment, COSHH and SOP fields. To point at a new revision, change the URL here. */
+const SHEQ_INDEX_URL = 'https://docs.google.com/spreadsheets/d/1f0CthjyfjFQeX2wj2mOR0NGI1T0OOl_7/edit?usp=sharing&ouid=101412221743932671283&rtpof=true&sd=true';
+
+/* ── Field help (the orange (i) next to a field label) ──
+   HOW TO ADD OR CHANGE HELP TEXT:
+   - Each entry is: 'field id': `the help text`.
+   - Field ids are the f-... names, eg 'f-cajob', 'f-caop', 'f-opdesc', 'f-drawings', 'f-hours', 'f-coshh', 'f-sop', 'f-prereq', 'f-cure'.
+   - Write the text between the backticks. Plain text is fine; <p>, <b>, <ol>/<li> and links also work.
+   - A field only shows the (i) once it has an entry here, so they can be filled in gradually.
+   - Write {SHEQ} anywhere to insert a link to the SHEQ Task sheet Index. */
+const FIELD_HELP = {
+  'f-ra': `
+    <p>List every risk assessment that applies to this task, separated by commas, eg <b>RA 002, RA 010, RA 014</b>.</p>
+    <p>Use the {SHEQ} to find them:</p>
+    <ol>
+      <li>Open the index and go to the <b>RA Index</b> tab.</li>
+      <li>Find the column for the type of work (eg Tooling, Prepreg, SPRINT). The ticks show which RAs apply to that type of work.</li>
+      <li>The top row of that column is a ready-made list of the ticked RAs. Copy it and paste it here. In the spreadsheet, paste as values only (Ctrl + Shift + V).</li>
+      <li>Check the list suits this particular task. Add any extra RAs it needs and remove any that do not apply.</li>
+    </ol>
+    <p>An RA highlighted red in the index is not complete yet. Do not rely on it without checking first.</p>`,
+};
+
 const CLIENT_ID = '532958625397-kdr26ksrjc4vdditqolv65p41i91lftk.apps.googleusercontent.com';
-const SCOPES    = 'https://www.googleapis.com/auth/drive';
+// userinfo scopes are needed so saves record who made them (without them every record shows "unknown")
+const SCOPES    = 'https://www.googleapis.com/auth/drive https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/userinfo.profile';
 const FOLDER_NAME = 'FM_TaskSheets';
 const INDEX_FILE  = 'FM_Projects_Index.json';
 const DISC_DOC    = 'https://www.googleapis.com/discovery/v1/apis/drive/v3/rest';
@@ -625,6 +682,7 @@ let tokenClient, gapiOk=false, gsiOk=false;
 let folderId=null, indexFileId=null;
 let projects=[], records=[], currentProject=null, currentUser={}, deletedFileIds=[];
 let viewIdx=null, saving=false, editingId=null;
+let allRecords=[], editingBaseStamp=null, recordsGen=0, recordsLoadedAt=0;
 
 /* ── Boot ── */
 window.addEventListener('load',()=>{
@@ -655,7 +713,7 @@ function boot(){
       gapi.client.setToken(JSON.parse(tok));
       window._tokenExpiry=Date.now()+(50*60*1000);
       window._refreshTimer=setTimeout(proactiveRefresh,50*60*1000);
-      fetchUser().then(loadIndex).catch(()=>{ sessionStorage.removeItem('fm_tok'); show('screen-auth'); });
+      fetchUser().then(ok=>{ if(!ok){ sessionStorage.removeItem('fm_tok'); show('screen-auth'); return; } return loadIndex(); }).catch(()=>{ sessionStorage.removeItem('fm_tok'); show('screen-auth'); });
     }catch(e){ sessionStorage.removeItem('fm_tok'); show('screen-auth'); }
   }
 }
@@ -725,7 +783,8 @@ async function fetchUser(){
     document.getElementById('user-avatar').textContent=ini;
     document.getElementById('user-name').textContent=currentUser.given_name||currentUser.email||'User';
     document.getElementById('user-pill').style.display='flex';
-  }catch(e){}
+    return !!currentUser.email;
+  }catch(e){ return false; }
 }
 
 /* ── Drive helpers ── */
@@ -800,7 +859,7 @@ async function reconcileIndex(){
   const entries=[];
   for(const f of orphans){
     let data={}; try{ const res=await driveGet(f.id); data=typeof res.result==='string'?JSON.parse(res.result):res.result||{}; }catch(e){}
-    const recs=Array.isArray(data.records)?data.records:[];
+    const recs=(Array.isArray(data.records)?data.records:[]).filter(r=>!r.deleted);
     const {num,name}=parseProjectFilename(f.name);
     const ts=(f.name.match(/_(\d{10,})\.json$/)||[])[1];
     entries.push({id:data.projectId||('proj_'+(ts||Date.now())),code:num,num,name,desc:'',fileId:f.id,filename:f.name,
@@ -824,17 +883,25 @@ function renderPicker(){
   sel.innerHTML='<option value="">All projects ('+projects.length+')</option>'+nums.map(n=>{ const c=projects.filter(p=>projNumOf(p)===n).length; return `<option value="${esc(n)}">${esc(n)} (${c})</option>`; }).join('');
   sel.value=nums.includes(cur)?cur:'';
   const shown=sel.value?projects.filter(p=>projNumOf(p)===sel.value):projects;
-  const cards=shown.map(p=>{
-    const b=[]; if((p.openCount||0)>0) b.push(`<span class="badge badge-open">${p.openCount} open</span>`); if((p.provCount||0)>0) b.push(`<span class="badge badge-prov">${p.provCount} provisional</span>`); if((p.doneCount||0)>0) b.push(`<span class="badge badge-done">${p.doneCount} complete</span>`);
-    return `<div class="proj-card" onclick='loadProject(${JSON.stringify(p).replace(/'/g,"&#39;")})'>
-      <div class="proj-card-actions"><button class="proj-act" title="Edit project name" onclick="event.stopPropagation();openEditProject('${esc(p.id)}')">&#9998; Edit</button><button class="proj-act del" title="Delete project" onclick="event.stopPropagation();openDeleteProject('${esc(p.id)}')">Delete</button></div>
-      <div class="proj-card-code">${esc(p.num||p.code||p.id)}</div>
-      <div class="proj-card-name">${esc(p.name||'Unnamed')}</div>
-      <div class="proj-card-meta"><span class="proj-card-count">${p.sheetCount||0} sheet${(p.sheetCount||0)!==1?'s':''}</span>${b.join('')}<span class="proj-card-date">${p.updatedAt?'Updated '+fmtDate(p.updatedAt.split('T')[0]):''}</span></div>
-    </div>`;
-  }).join('');
-  const empty=sel.value&&!shown.length?'<div class="picker-empty">No projects with this number.</div>':'';
-  grid.innerHTML=empty+cards+`<div class="new-proj-card" onclick="openNewProject()">&#43; New project</div>`;
+  const label=p=>{ const n=String(p.num||p.code||'').trim(), nm=String(p.name||'Unnamed').trim(); return n&&!nm.startsWith(n)?n+' '+nm:nm; };
+  const val=(p,key)=>{
+    if(key==='name') return label(p);
+    if(key==='updatedAt') return p.updatedAt||'';
+    return Number(p[key]||0);
+  };
+  const rows=sortRows(shown,'projects',val).map(p=>`<tr onclick='loadProject(${JSON.stringify(p).replace(/'/g,"&#39;")})'>
+      <td><div class="proj-row-name">${esc(label(p))}</div>${p.desc?`<div class="proj-row-desc">${esc(p.desc)}</div>`:''}</td>
+      <td class="num">${p.sheetCount||0}</td>
+      <td class="num">${p.openCount?`<span class="badge badge-open">${p.openCount}</span>`:'<span style="color:#ccc;">0</span>'}</td>
+      <td class="num">${p.provCount?`<span class="badge badge-prov">${p.provCount}</span>`:'<span style="color:#ccc;">0</span>'}</td>
+      <td class="num">${p.doneCount?`<span class="badge badge-done">${p.doneCount}</span>`:'<span style="color:#ccc;">0</span>'}</td>
+      <td style="white-space:nowrap;color:#888;font-size:12px;">${p.updatedAt?fmtDate(p.updatedAt.split('T')[0]):''}</td>
+      <td class="proj-row-acts"><button class="proj-act" title="Edit project name" onclick="event.stopPropagation();openEditProject('${esc(p.id)}')">&#9998; Edit</button> <button class="proj-act del" title="Delete project" onclick="event.stopPropagation();openDeleteProject('${esc(p.id)}')">Delete</button></td>
+    </tr>`).join('');
+  const th=(key,txt,cls)=>`<th class="sortable${cls?' '+cls:''}" data-sort="${key}" onclick="setSort('projects','${key}')">${txt}<span class="sort-arrow"></span></th>`;
+  const empty=!shown.length?`<div class="picker-empty">${sel.value?'No projects with this number.':'No projects yet. Use + New project to add one.'}</div>`:'';
+  grid.innerHTML=shown.length?`<table class="proj-table"><thead><tr>${th('name','Project')}${th('sheetCount','Sheets','num')}${th('openCount','Open','num')}${th('provCount','Provisional','num')}${th('doneCount','Complete','num')}${th('updatedAt','Last updated')}<th></th></tr></thead><tbody>${rows}</tbody></table>`:empty;
+  if(shown.length) paintSortHeaders('projects',grid);
   show('screen-picker');
 }
 function projNumOf(p){ return String(p.num||p.code||'').replace(/^P/i,'').trim()||'(none)'; }
@@ -946,9 +1013,7 @@ async function loadProject(proj,showSpinner){
   if(showSpinner) document.getElementById('rec-loading').style.display='';
   setSyncing('syncing');
   try{
-    const res=await driveGet(currentProject.fileId);
-    const data=typeof res.result==='string'?JSON.parse(res.result):res.result;
-    records=Array.isArray(data.records)?data.records:[];
+    setRecordsFromFile(await readProjectRecords());
     setSyncing('synced'); renderRecords();
     document.getElementById('f-projno').value=currentProject.num||'';
     document.getElementById('f-projname').value=currentProject.name||'';
@@ -957,15 +1022,77 @@ async function loadProject(proj,showSpinner){
   finally{ document.getElementById('rec-loading').style.display='none'; }
 }
 
-async function saveProjectFile(){
-  await ensureAuth();
-  await drivePatch(currentProject.fileId,{records:records,updatedAt:new Date().toISOString(),updatedBy:currentUser.email||'unknown'});
-  await updateIndex(()=>{
-    const idx=projects.findIndex(p=>p.id===currentProject.id||p.fileId===currentProject.fileId);
-    if(idx<0) return;
-    projects[idx].sheetCount=records.length; projects[idx].openCount=records.filter(r=>r.status==='open').length; projects[idx].provCount=records.filter(r=>r.status==='provisional').length; projects[idx].doneCount=records.filter(r=>r.status==='complete').length; projects[idx].updatedAt=new Date().toISOString(); currentProject=projects[idx];
-  });
+/* ── Safe saving ──
+   Every change to a project file goes through updateRecords():
+     1. re-read the project file from Drive,
+     2. apply ONLY this one change to that fresh copy (by record id),
+     3. write it straight back.
+   A tab that has been open for days can no longer overwrite sheets other people added since it loaded.
+   Deleted sheets are kept in the file marked deleted:true (hidden in the app), so a delete can never be
+   undone by a later save, and a save is refused outright if it would remove any record from the file. */
+function liveOf(list){ return list.filter(r=>!r.deleted); }
+function setRecordsFromFile(list){ allRecords=list; records=liveOf(list); recordsGen++; recordsLoadedAt=Date.now(); }
+async function readProjectRecords(fileId){
+  const res=await driveGet(fileId||currentProject.fileId);
+  const data=typeof res.result==='string'?JSON.parse(res.result):res.result;
+  return Array.isArray(data&&data.records)?data.records:[];
 }
+function stamp(){ return {at:new Date().toISOString(),by:currentUser.email||'unknown'}; }
+function recStamp(r){ return r?(r.updatedAt||r.createdAt||null):null; }
+function mustFind(list,id){
+  const r=list.find(x=>x.id==id&&!x.deleted);
+  if(!r) throw new Error('This sheet has been deleted by someone else. Press Refresh to see the latest list.');
+  return r;
+}
+async function updateRecords(mutate){
+  await ensureAuth();
+  if(!currentProject) throw new Error('No project open');
+  const proj=currentProject, fileId=proj.fileId;
+  const fresh=await readProjectRecords(fileId);
+  const before=fresh.map(r=>r.id);
+  const result=mutate(fresh);
+  const after=new Set(fresh.map(r=>r.id));
+  if(before.some(id=>!after.has(id))) throw new Error('Save blocked because it would have removed existing sheets. Nothing was saved. Press Refresh and try again.');
+  const s=stamp();
+  await drivePatch(fileId,{records:fresh,updatedAt:s.at,updatedBy:s.by});
+  if(currentProject&&currentProject.fileId===fileId) setRecordsFromFile(fresh);
+  setSyncing('synced');
+  const live=liveOf(fresh);
+  try{
+    await updateIndex(()=>{
+      const idx=projects.findIndex(p=>p.id===proj.id||p.fileId===fileId);
+      if(idx<0) return;
+      projects[idx].sheetCount=live.length; projects[idx].openCount=live.filter(r=>r.status==='open').length; projects[idx].provCount=live.filter(r=>r.status==='provisional').length; projects[idx].doneCount=live.filter(r=>r.status==='complete').length; projects[idx].updatedAt=s.at;
+      if(currentProject&&currentProject.fileId===fileId) currentProject=projects[idx];
+    });
+  }catch(e){ console.warn('Sheet saved, but the project list counts could not be updated',e); }
+  return result;
+}
+
+/* Keep the open project current: re-read it when the tab comes back into view and every few minutes,
+   so people see each other's changes without pressing Refresh. Skipped while a save or a popup is open. */
+async function refreshRecordsQuietly(force){
+  if(!currentProject||saving||document.hidden) return;
+  if(document.querySelector('.modal-bg.open')) return;
+  if(!force&&Date.now()-recordsLoadedAt<30000) return;
+  const gen=recordsGen, fileId=currentProject.fileId;
+  try{
+    await ensureAuth();
+    const fresh=await readProjectRecords(fileId);
+    if(gen!==recordsGen||!currentProject||currentProject.fileId!==fileId) return;
+    const changed=JSON.stringify(fresh)!==JSON.stringify(allRecords);
+    setRecordsFromFile(fresh);
+    if(changed){
+      renderRecords();
+      if(document.getElementById('pane-issues').style.display!=='none') renderIssueLog();
+      if(!editingId&&document.getElementById('pane-new').style.display==='none') setAutoDocNum();
+      toast('Updated with the latest changes');
+    }
+  }catch(e){ console.warn('Background refresh failed',e); }
+}
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) refreshRecordsQuietly(false); });
+window.addEventListener('focus',()=>refreshRecordsQuietly(false));
+setInterval(()=>refreshRecordsQuietly(true),3*60*1000);
 
 function goHome(){ records=[]; currentProject=null; renderPicker(); loadIndex(); }
 
@@ -990,9 +1117,9 @@ function docSeq(docNum,prefix){
   m=String(docNum).trim().match(/-TS-(\d+)$/i);
   return m?parseInt(m[1],10):0;
 }
-function nextDocNum(excludeId){
+function nextDocNum(excludeId,list){
   const prefix=projectPrefix();
-  const nums=records.filter(r=>!excludeId||r.id!==excludeId).map(r=>docSeq(r.docNum,prefix));
+  const nums=liveOf(list||records).filter(r=>!excludeId||r.id!==excludeId).map(r=>docSeq(r.docNum,prefix));
   const next=Math.max(0,...nums)+1;
   return prefix+'-'+String(next).padStart(3,'0');
 }
@@ -1048,20 +1175,27 @@ async function uploadModalScan(input){
   const rid=btn&&btn.dataset.rid;
   const r=rid?records.find(x=>x.id==rid):null;
   if(!r){ toast('No record selected'); return; }
-  if(!r.scans) r.scans=[];
+  const newScans=[];
   const statusEl=document.getElementById('modal-scan-status');
   statusEl.style.display='block'; statusEl.style.color='#888';
   statusEl.textContent='Uploading '+files.length+' file'+(files.length>1?'s':'')+'…';
   let uploaded=0;
   for(const file of files){
     const fileId=await uploadScan(file, r.docNum, null);
-    if(fileId){ r.scans.push({fileId,fileName:file.name,uploadedAt:new Date().toISOString()}); r.scanFileId=fileId; r.scanFileName=file.name; uploaded++; }
+    if(fileId){ newScans.push({fileId,fileName:file.name,uploadedAt:new Date().toISOString()}); uploaded++; }
   }
   if(uploaded>0){
-    r.updatedAt=new Date().toISOString(); r.updatedBy=currentUser.email||'unknown';
-    setSyncing('syncing');
-    try{ await saveProjectFile(); toast(uploaded+' scan'+(uploaded>1?'s':'')+' uploaded'); viewSheet(r.id); }
-    catch(e){ statusEl.style.color='#c00'; statusEl.textContent='Save failed: '+e.message; }
+    const st=stamp();
+    try{
+      await updateRecords(list=>{
+        const x=mustFind(list,r.id);
+        x.scans=(x.scans||[]).concat(newScans);
+        const last=newScans[newScans.length-1]; x.scanFileId=last.fileId; x.scanFileName=last.fileName;
+        x.updatedAt=st.at; x.updatedBy=st.by;
+      });
+      toast(uploaded+' scan'+(uploaded>1?'s':'')+' uploaded'); viewSheet(r.id);
+    }
+    catch(e){ setSyncing('error'); statusEl.style.color='#c00'; statusEl.textContent='Save failed: '+e.message+' (the scan file is in Drive but not yet linked to this sheet)'; }
   } else { statusEl.style.color='#c00'; statusEl.textContent='Upload failed'; }
   input.value='';
 }
@@ -1118,24 +1252,38 @@ async function saveSheet(){
     matLeft:getMat('mat-left-body'),matRight:getMat('mat-right-body'),
     feedback:v('f-feedback'),opName:v('f-opname'),opDate:v('f-opdate'),tlName:v('f-tlname'),tlDate:v('f-tldate'),
   };
-  if(editingId){
-    const idx=records.findIndex(r=>r.id===editingId);
-    if(idx>=0){ records[idx]={...records[idx],...data,updatedAt:new Date().toISOString(),updatedBy:currentUser.email||'unknown'}; }
-    try{ await saveProjectFile(); clearForm(); toast('Record updated'); switchTab('records'); }
-    catch(e){ setSyncing('error'); toast('Update failed: '+e.message); }
-  } else {
-    const rec={id:Date.now()+'_'+Math.random().toString(36).slice(2),createdAt:new Date().toISOString(),createdBy:currentUser.email||'unknown',createdByName:currentUser.name||currentUser.email||'Unknown',...data};
-    records.unshift(rec);
-    try{ await saveProjectFile(); clearForm(); toast('Task sheet saved'); switchTab('records'); setAutoDocNum(); }
-    catch(e){ records.shift(); setSyncing('error'); toast('Save failed: '+e.message); }
+  const st=stamp();
+  try{
+    if(editingId){
+      const id=editingId, base=editingBaseStamp;
+      await updateRecords(list=>{
+        const i=list.findIndex(r=>r.id===id&&!r.deleted);
+        if(i<0) throw new Error('This sheet was deleted by someone else after you opened it. Nothing was saved.');
+        if(recStamp(list[i])!==base&&!confirm((list[i].docNum||'This sheet')+' was changed by '+(list[i].updatedBy||'someone else')+' after you opened it.\n\nSave anyway and replace their changes with yours?')) throw new Error('CANCELLED');
+        list[i]={...list[i],...data,updatedAt:st.at,updatedBy:st.by};
+      });
+      clearForm(); toast('Record updated'); switchTab('records');
+    } else {
+      const autoNum=document.getElementById('f-docnum').readOnly, typed=data.docNum;
+      const rec={id:Date.now()+'_'+Math.random().toString(36).slice(2),createdAt:st.at,createdBy:st.by,createdByName:currentUser.name||currentUser.email||'Unknown',...data,updatedAt:st.at,updatedBy:st.by};
+      await updateRecords(list=>{
+        // Someone else may have used this auto number since the form was opened: take the next free one
+        if(autoNum&&rec.docNum&&liveOf(list).some(r=>r.docNum===rec.docNum)) rec.docNum=nextDocNum(null,list);
+        list.unshift(rec);
+      });
+      clearForm(); toast(rec.docNum!==typed?'Saved as '+rec.docNum+' ('+typed+' had just been used by someone else)':'Task sheet saved'); switchTab('records'); setAutoDocNum();
+    }
+  }catch(e){
+    if(e.message==='CANCELLED'){ setSyncing('synced'); toast('Not saved. Your edits are still in the form.'); }
+    else { setSyncing('error'); toast((editingId?'Update':'Save')+' failed: '+e.message); }
   }
+  // editingId is only cleared (by clearForm) when the save succeeded, so a failed update can be retried
   saving=false; if(btn){ btn.disabled=false; btn.textContent=editingId?'✓ Update task sheet':'✓ Save task sheet'; }
-  editingId=null;
 }
 
 function editSheet(id){
   const r=records.find(x=>x.id==id); if(!r) return;
-  editingId=r.id;
+  editingId=r.id; editingBaseStamp=recStamp(r);
   const set=(fid,val)=>{ const el=document.getElementById(fid); if(el) el.value=val||''; };
   set('f-projno',r.projNo); set('f-projname',r.projName); set('f-docnum',r.docNum); set(r.revision);
   set('f-issuedate',r.issueDate); set('f-sheetof',r.sheetOf); set('f-cajob',r.caJob); set('f-caop',r.caOp);
@@ -1238,19 +1386,16 @@ async function confirmIssue(){
   const notes=document.getElementById('issue-notes').value.trim();
   if(!name){toast('Enter a name to issue to');return;}
   if(!date){toast('Enter an issue date');return;}
-  const idx=records.findIndex(r=>r.id==issuingRecordId); if(idx<0) return;
-  const issueNum=(records[idx].issues&&records[idx].issues.length||0)+1;
-  const entry={issueNum,issuedTo:name,issuedToEmail:email,issuedDate:date,dueDate:due,notes,issuedBy:currentUser.name||currentUser.email||'unknown',issuedByEmail:currentUser.email||'',returnedDate:null,returnedBy:null,returnNotes:null};
-  if(!records[idx].issues) records[idx].issues=[];
-  records[idx].issues.push(entry);
+  const id=issuingRecordId; if(!records.some(r=>r.id==id)) return;
+  const entry={issueNum:0,issuedTo:name,issuedToEmail:email,issuedDate:date,dueDate:due,notes,issuedBy:currentUser.name||currentUser.email||'unknown',issuedByEmail:currentUser.email||'',returnedDate:null,returnedBy:null,returnNotes:null};
   closeModal('modal-issue');
   setSyncing('syncing');
   try{
-    await saveProjectFile();
+    const rec=await updateRecords(list=>{ const r=mustFind(list,id); if(!r.issues) r.issues=[]; entry.issueNum=r.issues.length+1; r.issues.push(entry); return r; });
     toast(`Sheet issued to ${name}`);
     renderRecords();
-    if(email) sendIssueEmail(records[idx],entry);
-  }catch(e){ records[idx].issues.pop(); setSyncing('error'); toast('Failed to save: '+e.message); }
+    if(email) sendIssueEmail(rec,entry);
+  }catch(e){ setSyncing('error'); toast('Failed to save: '+e.message); }
 }
 
 function openReturnModal(id){
@@ -1266,20 +1411,22 @@ async function confirmReturn(){
   const by=document.getElementById('return-by').value.trim();
   const notes=document.getElementById('return-notes').value.trim();
   if(!date){toast('Enter a return date');return;}
-  const idx=records.findIndex(r=>r.id==returningRecordId); if(idx<0) return;
-  const activeIdx=records[idx].issues&&records[idx].issues.findIndex(i=>!i.returnedDate);
-  if(activeIdx==null||activeIdx<0){toast('No active issue found');return;}
-  records[idx].issues[activeIdx].returnedDate=date;
-  records[idx].issues[activeIdx].returnedBy=by||currentUser.name||currentUser.email||'unknown';
-  records[idx].issues[activeIdx].returnNotes=notes;
+  const id=returningRecordId;
+  const local=records.find(r=>r.id==id); if(!local) return;
+  if(!(local.issues&&local.issues.some(i=>!i.returnedDate))){toast('No active issue found');return;}
   closeModal('modal-return');
   setSyncing('syncing');
   try{
-    await saveProjectFile();
+    await updateRecords(list=>{
+      const r=mustFind(list,id);
+      const i=r.issues?r.issues.findIndex(x=>!x.returnedDate):-1;
+      if(i<0) throw new Error('This sheet has already been marked as returned');
+      Object.assign(r.issues[i],{returnedDate:date,returnedBy:by||currentUser.name||currentUser.email||'unknown',returnNotes:notes});
+    });
     toast('Sheet marked as returned');
     renderRecords();
     if(document.getElementById('pane-issues').style.display!=='none') renderIssueLog();
-  }catch(e){ records[idx].issues[activeIdx].returnedDate=null; setSyncing('error'); toast('Failed to save: '+e.message); }
+  }catch(e){ setSyncing('error'); toast('Failed to save: '+e.message); }
 }
 
 function sendIssueEmail(r,issue){
@@ -1349,10 +1496,79 @@ function renderIssueLog(){
   }).join('');
 }
 
+/* ── Click-to-sort column headings (like Outlook) ──
+   Click a heading to sort by it, click again to reverse. Blanks always go to the bottom.
+   Each person's last choice is remembered in their browser. */
+const SORT_DEFAULTS={ records:{key:'docNum',dir:1}, projects:{key:'name',dir:1} };
+const sortState={};
+function getSort(list){
+  if(!sortState[list]){
+    let saved=null; try{ saved=JSON.parse(localStorage.getItem('fm_sort_'+list)||'null'); }catch(e){}
+    sortState[list]=saved&&saved.key?saved:{...SORT_DEFAULTS[list]};
+  }
+  return sortState[list];
+}
+function setSort(list,key){
+  const st=getSort(list);
+  if(st.key===key) st.dir=-st.dir; else { st.key=key; st.dir=1; }
+  try{ localStorage.setItem('fm_sort_'+list,JSON.stringify(st)); }catch(e){}
+  if(list==='records') renderRecords(); else renderPicker();
+}
+function sortRows(rows,list,valueOf){
+  const st=getSort(list);
+  return rows.map(r=>({r,v:valueOf(r,st.key)})).sort((a,b)=>{
+    const ea=a.v===''||a.v==null, eb=b.v===''||b.v==null;
+    if(ea||eb) return ea===eb?0:(ea?1:-1);
+    const c=(typeof a.v==='number'&&typeof b.v==='number')?a.v-b.v:String(a.v).localeCompare(String(b.v),undefined,{numeric:true,sensitivity:'base'});
+    return c*st.dir;
+  }).map(x=>x.r);
+}
+function paintSortHeaders(list,root){
+  const st=getSort(list);
+  root.querySelectorAll('th.sortable').forEach(th=>{
+    const on=th.dataset.sort===st.key;
+    th.classList.toggle('sorted',on);
+    th.setAttribute('aria-sort',on?(st.dir>0?'ascending':'descending'):'none');
+    const a=th.querySelector('.sort-arrow'); if(a) a.textContent=on?(st.dir>0?'\u25B2':'\u25BC'):'';
+  });
+}
+function issueSortKey(r){
+  if(!r.issues||!r.issues.length) return '';
+  const a=r.issues.find(i=>!i.returnedDate);
+  return a?('Issued '+(a.issuedTo||'')):'Returned';
+}
+function recordSortValue(r,key){
+  if(key==='issue') return issueSortKey(r);
+  return (r[key]==null?'':String(r[key])).trim();
+}
+
+/* ── Field help ── */
+function openSheqIndex(e){ if(e){ e.preventDefault(); e.stopPropagation(); } window.open(SHEQ_INDEX_URL,'_blank','noopener'); }
+function initFieldHelp(){
+  Object.keys(FIELD_HELP).forEach(fid=>{
+    const input=document.getElementById(fid); if(!input) return;
+    const field=input.closest('.field'); const label=field&&field.querySelector('label'); if(!label||label.querySelector('.help-btn')) return;
+    const box=document.createElement('div');
+    box.className='help-text'; box.id='help-'+fid;
+    box.innerHTML=FIELD_HELP[fid].replace(/\{SHEQ\}/g,'<a href="#" onclick="openSheqIndex(event)">4-PC-100 SHEQ Task sheet Index</a>');
+    const btn=document.createElement('button');
+    btn.type='button'; btn.className='help-btn'; btn.innerHTML='&#9432;';
+    btn.title='How to fill this in'; btn.setAttribute('aria-label','How to fill in: '+label.textContent.replace(/4-PC-100.*$/,'').trim());
+    btn.setAttribute('aria-expanded','false'); btn.setAttribute('aria-controls',box.id);
+    btn.onclick=ev=>{ ev.preventDefault(); const open=box.classList.toggle('open'); btn.setAttribute('aria-expanded',open?'true':'false'); };
+    const link=label.querySelector('.sheq-link');
+    if(link) label.insertBefore(btn,link); else label.appendChild(btn);
+    label.insertAdjacentElement('afterend',box);
+  });
+}
+document.addEventListener('DOMContentLoaded',initFieldHelp);
+
 function renderRecords(){
   const q=(document.getElementById('search').value||'').toLowerCase();
   const sf=document.getElementById('filter-status').value;
-  const f=records.filter(r=>{ const txt=[r.docNum,r.projNo,r.projName,r.opDesc,r.author,r.caJob].join(' ').toLowerCase(); return (!q||txt.includes(q))&&(!sf||r.status===sf); }).sort((a,b)=>(a.docNum||'').localeCompare(b.docNum||'',undefined,{numeric:true}));
+  const fl=records.filter(r=>{ const txt=[r.docNum,r.projNo,r.projName,r.opDesc,r.author,r.caJob].join(' ').toLowerCase(); return (!q||txt.includes(q))&&(!sf||r.status===sf); });
+  const f=sortRows(fl,'records',recordSortValue);
+  paintSortHeaders('records',document.getElementById('rec-body').closest('table'));
   document.getElementById('s-total').textContent=records.length;
   document.getElementById('s-open').textContent=records.filter(r=>r.status==='open').length;
   document.getElementById('s-prov').textContent=records.filter(r=>r.status==='provisional').length;
@@ -1444,12 +1660,12 @@ async function deleteSheet(){
   const idx=rid?records.findIndex(r=>r.id==rid):(viewIdx!==null?viewIdx:-1);
   if(idx<0){ toast('No record selected'); return; }
   if(!confirm('Delete this record for all users?')) return;
-  const deleted=records.splice(idx,1)[0];
+  const id=records[idx].id, st=stamp();
   closeModal('modal-detail'); setSyncing('syncing');
   try{
-    await saveProjectFile(); renderRecords(); toast('Record deleted');
+    await updateRecords(list=>{ const r=list.find(x=>x.id==id); if(r&&!r.deleted){ r.deleted=true; r.deletedAt=st.at; r.deletedBy=st.by; } });
+    renderRecords(); toast('Record deleted');
   } catch(e){
-    records.splice(idx,0,deleted);
     setSyncing('error');
     console.error('Delete error:',e);
     if(e.message&&(e.message.includes('expired')||e.message.includes('401'))){
@@ -1471,16 +1687,14 @@ async function duplicateSheet(id){
   copy.createdAt=new Date().toISOString();
   copy.createdBy=currentUser.email||'unknown';
   copy.createdByName=currentUser.name||currentUser.email||'Unknown';
-  copy.updatedAt=null; copy.updatedBy=null;
-  // Auto-generate new doc number
-  copy.docNum=nextDocNum();
-  records.unshift(copy);
+  copy.updatedAt=copy.createdAt; copy.updatedBy=copy.createdBy;
   setSyncing('syncing');
   try{
-    await saveProjectFile();
+    // Doc number taken from the fresh file, so it cannot clash with a sheet someone else just added
+    await updateRecords(list=>{ copy.docNum=nextDocNum(null,list); list.unshift(copy); });
     toast('Record duplicated as '+copy.docNum);
     renderRecords();
-  }catch(e){ records.shift(); setSyncing('error'); toast('Duplicate failed: '+e.message); }
+  }catch(e){ setSyncing('error'); toast('Duplicate failed: '+e.message); }
 }
 
 function duplicateSheetFromModal(){
@@ -1514,8 +1728,8 @@ function buildPrintHTML(r){
   const hdr='<div class="ps-header"><div class="ps-logo-cell"><div class="ps-logo-main">FIBRE Mechanics</div><div class="ps-logo-sub">Task Record Sheet</div></div><div class="ps-header-fields"><div class="ps-hf-row"><div class="ps-hf"><div class="ps-hf-lbl">PROJECT NO</div><div class="ps-hf-val bold">'+projNo+'</div></div><div class="ps-hf"><div class="ps-hf-lbl">PROJECT NAME</div><div class="ps-hf-val bold">'+esc(r.projName||'')+'</div></div><div class="ps-hf"><div class="ps-hf-lbl">TASK SHEET ISSUE DATE</div><div class="ps-hf-val bold">'+fmtDate(r.issueDate)+'</div></div><div class="ps-hf ps-hf-docnum"><div class="ps-hf-lbl">TASK SHEET DOCUMENT NUMBER</div><div class="ps-hf-val bold large">'+esc(r.docNum||'')+'</div></div></div></div></div>';
 
   const p1='<div class="ps-page">'+hdr+'<div class="ps-rows">'
-    +'<div class="ps-row2"><div class="ps-rl">Cloudattend job</div><div class="ps-rv">'+esc(r.caJob||'')+'</div></div>'
-    +'<div class="ps-row2"><div class="ps-rl">Cloudattend operation</div><div class="ps-rv">'+esc(r.caOp||'')+'</div></div>'
+    +'<div class="ps-row2"><div class="ps-rl ca">Cloudattend job</div><div class="ps-rv ca">'+esc(r.caJob||'')+'</div></div>'
+    +'<div class="ps-row2"><div class="ps-rl ca">Cloudattend operation</div><div class="ps-rv ca">'+esc(r.caOp||'')+'</div></div>'
     +'<div class="ps-row2"><div class="ps-rl">Operation description</div><div class="ps-rv bold">'+esc(r.opDesc||'')+'</div></div>'
     +'<div class="ps-row2"><div class="ps-rl">Reference drawings incl revision</div><div class="ps-rv">'+esc(r.drawings||'')+'</div></div>'
     +'<div class="ps-row2"><div class="ps-rl">Additional sheets</div><div class="ps-rv">'+esc(r.addSheets||'')+'</div></div>'
@@ -1564,7 +1778,7 @@ function printSheet(){
   const printHtml = buildPrintHTML(r);
   // Open print in a new window;
   // Open print in a new window with hardcoded PS CSS
-  var PRINT_CSS='.ps-page{font-family:Arial,sans-serif;font-size:8.5pt;color:#000;width:100%;min-height:277mm;display:flex;flex-direction:column;border:1.5px solid #000;margin-bottom:0;} .ps-header{display:flex;border-bottom:1.5px solid #000;} .ps-logo-cell{background:#222;color:#fff;padding:6px 9px;min-width:165px;max-width:165px;display:flex;flex-direction:column;justify-content:center;border-right:1.5px solid #000;-webkit-print-color-adjust:exact;print-color-adjust:exact;} .ps-logo-main{font-size:11pt;font-weight:700;line-height:1.2;} .ps-logo-sub{font-size:7pt;margin-top:2px;} .ps-header-fields{flex:1;display:flex;flex-direction:column;} .ps-hf-row{display:flex;flex:1;} .ps-hf{flex:1;border-right:1px solid #000;padding:3px 5px;display:flex;flex-direction:column;justify-content:space-between;} .ps-hf:last-child{border-right:none;} .ps-hf-docnum{flex:1.2;} .ps-hf-lbl{font-size:6.5pt;color:#555;text-transform:uppercase;font-weight:600;} .ps-hf-val{font-size:9pt;} .ps-hf-val.bold{font-weight:700;font-size:12pt;} .ps-hf-val.large{font-size:14pt;} .ps-rows{flex:1;display:flex;flex-direction:column;} .ps-row2{display:grid;grid-template-columns:165px 1fr;border-bottom:1px solid #ccc;} .ps-row4{display:grid;grid-template-columns:165px 1fr 165px 1fr;border-bottom:1px solid #ccc;} .ps-rl{background:#555;color:#fff;padding:3px 6px;font-size:7.5pt;font-weight:600;display:flex;align-items:center;border-right:1px solid #999;-webkit-print-color-adjust:exact;print-color-adjust:exact;} .ps-rl2{background:#555;color:#fff;padding:3px 6px;font-size:7.5pt;font-weight:600;display:flex;align-items:center;border-right:1px solid #999;border-left:1px solid #999;-webkit-print-color-adjust:exact;print-color-adjust:exact;} .ps-rv{padding:3px 6px;font-size:8pt;display:flex;align-items:center;} .ps-rv.bold{font-weight:600;} .ps-briefing{text-align:center;padding:5px 10px;border-top:1px solid #ccc;border-bottom:1px solid #ccc;font-size:8pt;background:#f5f5f5;-webkit-print-color-adjust:exact;print-color-adjust:exact;} .ps-sh{background:#555;color:#fff;padding:3px 6px;font-size:7.5pt;font-weight:600;-webkit-print-color-adjust:exact;print-color-adjust:exact;} .ps-special{padding:4px 6px;font-size:8pt;font-style:italic;border-bottom:1px solid #ccc;min-height:18px;} .ps-t{border-collapse:collapse;font-size:8pt;} .ps-t th{background:#555;color:#fff;padding:3px 6px;text-align:left;border:1px solid #999;font-size:7.5pt;-webkit-print-color-adjust:exact;print-color-adjust:exact;} .ps-t td{border:1px solid #ccc;padding:0 5px;vertical-align:middle;} .ps-tc{border:1px solid #ccc;padding:0 5px;vertical-align:middle;} .h28{height:28px;} .h26{height:26px;} .sh{background:#e8e8e8;-webkit-print-color-adjust:exact;print-color-adjust:exact;} .ps-wt{border-bottom:1px solid #ccc;} .ps-mat-wrap{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid #ccc;border-bottom:1px solid #ccc;} .ps-mat-half{border-right:1px solid #ccc;} .ps-mat-half:last-child{border-right:none;} .ps-feedback{flex:1;min-height:55px;border-bottom:1px solid #ccc;padding:4px 6px;} .ps-signoff{display:grid;grid-template-columns:50% 50%;border-top:1.5px solid #000;} .ps-so-cell{padding:8px 12px;border-right:1px solid #000;box-sizing:border-box;} .ps-so-cell:last-child{border-right:none;} .ps-so-line{border-bottom:1px solid #000;margin:14px 0 3px;} .ps-so-lbl{font-size:7.5pt;color:#333;} .ps-so-sig{border-bottom:1px solid #000;margin:10px 0 3px;width:80%;} .ps-so-name{font-size:7.5pt;color:#333;margin-top:3px;} .ps-so-date{font-size:7.5pt;color:#555;margin-top:3px;} /* ── Issue control ── */ .issue-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:500;white-space:nowrap;} .issue-draft{background:#f0f0f0;color:#666;} .issue-issued{background:#fff3cd;color:#856404;} .issue-overdue{background:#ffe0e0;color:#a00;} .issue-returned{background:#e8f5e2;color:#2e6b1a;} .issue-superseded{background:#e8e8e8;color:#888;} .issue-log-row{background:#fafdf5;border-top:1px dashed #d0e0c0;} .issue-log-row td{padding:8px 13px;font-size:12px;} .issue-history-item{padding:5px 0;border-bottom:1px solid #f0f0f0;font-size:12px;display:grid;grid-template-columns:80px 140px 120px 1fr;gap:6px;align-items:center;} .issue-history-item:last-child{border-bottom:none;} .overdue-flag{color:#a00;font-size:11px;font-weight:600;}';
+  var PRINT_CSS='.ps-page{font-family:Arial,sans-serif;font-size:8.5pt;color:#000;width:100%;min-height:277mm;display:flex;flex-direction:column;border:1.5px solid #000;margin-bottom:0;} .ps-header{display:flex;border-bottom:1.5px solid #000;} .ps-logo-cell{background:#222;color:#fff;padding:6px 9px;min-width:165px;max-width:165px;display:flex;flex-direction:column;justify-content:center;border-right:1.5px solid #000;-webkit-print-color-adjust:exact;print-color-adjust:exact;} .ps-logo-main{font-size:8.5pt;font-weight:700;line-height:1.2;} .ps-logo-sub{font-size:6pt;margin-top:1px;} .ps-header-fields{flex:1;display:flex;flex-direction:column;} .ps-hf-row{display:flex;flex:1;} .ps-hf{flex:1;border-right:1px solid #000;padding:3px 5px;display:flex;flex-direction:column;justify-content:space-between;} .ps-hf:last-child{border-right:none;} .ps-hf-docnum{flex:1.2;} .ps-hf-lbl{font-size:6.5pt;color:#555;text-transform:uppercase;font-weight:600;} .ps-hf-val{font-size:9pt;} .ps-hf-val.bold{font-weight:700;font-size:12pt;} .ps-hf-val.large{font-size:14pt;} .ps-rows{flex:1;display:flex;flex-direction:column;} .ps-row2{display:grid;grid-template-columns:165px 1fr;border-bottom:1px solid #ccc;} .ps-row4{display:grid;grid-template-columns:165px 1fr 165px 1fr;border-bottom:1px solid #ccc;} .ps-rl{background:#555;color:#fff;padding:3px 6px;font-size:7.5pt;font-weight:600;display:flex;align-items:center;border-right:1px solid #999;-webkit-print-color-adjust:exact;print-color-adjust:exact;} .ps-rl2{background:#555;color:#fff;padding:3px 6px;font-size:7.5pt;font-weight:600;display:flex;align-items:center;border-right:1px solid #999;border-left:1px solid #999;-webkit-print-color-adjust:exact;print-color-adjust:exact;} .ps-rv{padding:3px 6px;font-size:8pt;display:flex;align-items:center;} .ps-rv.bold{font-weight:600;} .ps-rv.ca{font-size:11pt;font-weight:700;} .ps-rl.ca{font-size:8.5pt;} .ps-briefing{text-align:center;padding:5px 10px;border-top:1px solid #ccc;border-bottom:1px solid #ccc;font-size:8pt;background:#f5f5f5;-webkit-print-color-adjust:exact;print-color-adjust:exact;} .ps-sh{background:#555;color:#fff;padding:3px 6px;font-size:7.5pt;font-weight:600;-webkit-print-color-adjust:exact;print-color-adjust:exact;} .ps-special{padding:4px 6px;font-size:8pt;font-style:italic;border-bottom:1px solid #ccc;min-height:18px;} .ps-t{border-collapse:collapse;font-size:8pt;} .ps-t th{background:#555;color:#fff;padding:3px 6px;text-align:left;border:1px solid #999;font-size:7.5pt;-webkit-print-color-adjust:exact;print-color-adjust:exact;} .ps-t td{border:1px solid #ccc;padding:0 5px;vertical-align:middle;} .ps-tc{border:1px solid #ccc;padding:0 5px;vertical-align:middle;} .h28{height:28px;} .h26{height:26px;} .sh{background:#e8e8e8;-webkit-print-color-adjust:exact;print-color-adjust:exact;} .ps-wt{border-bottom:1px solid #ccc;} .ps-mat-wrap{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid #ccc;border-bottom:1px solid #ccc;} .ps-mat-half{border-right:1px solid #ccc;} .ps-mat-half:last-child{border-right:none;} .ps-feedback{flex:1;min-height:55px;border-bottom:1px solid #ccc;padding:4px 6px;} .ps-signoff{display:grid;grid-template-columns:50% 50%;border-top:1.5px solid #000;} .ps-so-cell{padding:8px 12px;border-right:1px solid #000;box-sizing:border-box;} .ps-so-cell:last-child{border-right:none;} .ps-so-line{border-bottom:1px solid #000;margin:14px 0 3px;} .ps-so-lbl{font-size:7.5pt;color:#333;} .ps-so-sig{border-bottom:1px solid #000;margin:10px 0 3px;width:80%;} .ps-so-name{font-size:7.5pt;color:#333;margin-top:3px;} .ps-so-date{font-size:7.5pt;color:#555;margin-top:3px;} /* ── Issue control ── */ .issue-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:500;white-space:nowrap;} .issue-draft{background:#f0f0f0;color:#666;} .issue-issued{background:#fff3cd;color:#856404;} .issue-overdue{background:#ffe0e0;color:#a00;} .issue-returned{background:#e8f5e2;color:#2e6b1a;} .issue-superseded{background:#e8e8e8;color:#888;} .issue-log-row{background:#fafdf5;border-top:1px dashed #d0e0c0;} .issue-log-row td{padding:8px 13px;font-size:12px;} .issue-history-item{padding:5px 0;border-bottom:1px solid #f0f0f0;font-size:12px;display:grid;grid-template-columns:80px 140px 120px 1fr;gap:6px;align-items:center;} .issue-history-item:last-child{border-bottom:none;} .overdue-flag{color:#a00;font-size:11px;font-weight:600;}';
   var pw=window.open('','_blank','width=900,height=700,resizable=yes');
   if(!pw){ alert('Please allow popups for this site to print.'); return; }
   pw.document.open();
