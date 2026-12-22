@@ -209,7 +209,7 @@ th.sortable.sorted{color:#333;}
   @page{size:A4 portrait;margin:8mm 10mm 8mm 10mm;}
   *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;color-adjust:exact!important;}
   body,html{margin:0;padding:0;background:#fff!important;}
-  body>.app,#modal-new-proj,#modal-edit-proj,#modal-del-proj,#modal-issue,#modal-return,.toast{display:none!important;}
+  body>.app,#modal-new-proj,#modal-edit-proj,#modal-dup-proj,#modal-del-proj,#modal-issue,#modal-return,.toast{display:none!important;}
   .detail-modal-bg{display:none!important;}
   #print-sheet{display:block!important;width:100%;margin:0;padding:0;}
 }
@@ -594,6 +594,27 @@ th.sortable.sorted{color:#333;}
   </div>
 </div>
 
+<!-- DUPLICATE PROJECT MODAL -->
+<div class="modal-bg" id="modal-dup-proj">
+  <div class="modal">
+    <div class="modal-head"><h3>Duplicate project</h3><button class="modal-close" onclick="closeModal('modal-dup-proj')">&times;</button></div>
+    <div class="modal-body">
+      <div class="del-summary" id="cp-summary" style="margin-bottom:12px;"></div>
+      <div class="fg" style="gap:11px;">
+        <div class="field"><label>New project number (4 digits)</label><input id="cp-num" type="text" maxlength="4" oninput="dupNumChanged()"></div>
+        <div class="field full"><label>New project name</label><input id="cp-name" type="text" oninput="dupPreview()"></div>
+        <div class="field full"><label>Description (optional)</label><input id="cp-desc" type="text"></div>
+      </div>
+      <div id="cp-preview" style="font-size:12px;margin-top:10px;line-height:1.5;"></div>
+      <div style="font-size:12px;color:#888;margin-top:8px;line-height:1.5;"><b>Copied:</b> all task sheet content, including operations, QA points, materials, RAs, COSHH, SOPs, hours, author, approver and Cloudattend job.<br><b>Reset:</b> issue history, scans, issue and finish dates, initials, QA dates and results, trace numbers, amounts used, measured weight, feedback and sign-off. Completed sheets go back to open.<br>The original project is not changed.</div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeModal('modal-dup-proj')">Cancel</button>
+      <button class="btn btn-primary" id="cp-create-btn" onclick="duplicateProject()">Duplicate project</button>
+    </div>
+  </div>
+</div>
+
 <!-- DELETE PROJECT MODAL (two-step) -->
 <div class="modal-bg" id="modal-del-proj">
   <div class="modal">
@@ -641,10 +662,10 @@ th.sortable.sorted{color:#333;}
 <div id="print-sheet"></div>
 
 <script>
-const APP_VERSION = '1.5.0';
+const APP_VERSION = '1.6.0';
 const SHARED_FOLDER_ID  = '1MoCgykHoxvkCT-PNgoxxqtkAz6Q-ovTL';
 const SHARED_INDEX_ID   = '1G4hRf6LlYqDh_fpTgYKuK2OexpByRQ1z';
-const BUILD_DATE = '21 Oct 2026';
+const BUILD_DATE = '22 Dec 2026';
 document.addEventListener('DOMContentLoaded',()=>{ const v=document.getElementById('app-ver'),d=document.getElementById('app-date'); if(v) v.textContent='v'+APP_VERSION; if(d) d.textContent=BUILD_DATE; });
 
 /* ── SHEQ Task sheet Index ──
@@ -896,7 +917,7 @@ function renderPicker(){
       <td class="num">${p.provCount?`<span class="badge badge-prov">${p.provCount}</span>`:'<span style="color:#ccc;">0</span>'}</td>
       <td class="num">${p.doneCount?`<span class="badge badge-done">${p.doneCount}</span>`:'<span style="color:#ccc;">0</span>'}</td>
       <td style="white-space:nowrap;color:#888;font-size:12px;">${p.updatedAt?fmtDate(p.updatedAt.split('T')[0]):''}</td>
-      <td class="proj-row-acts"><button class="proj-act" title="Edit project name" onclick="event.stopPropagation();openEditProject('${esc(p.id)}')">&#9998; Edit</button> <button class="proj-act del" title="Delete project" onclick="event.stopPropagation();openDeleteProject('${esc(p.id)}')">Delete</button></td>
+      <td class="proj-row-acts"><button class="proj-act" title="Edit project name" onclick="event.stopPropagation();openEditProject('${esc(p.id)}')">&#9998; Edit</button> <button class="proj-act" title="Duplicate project and its task sheets" onclick="event.stopPropagation();openDuplicateProject('${esc(p.id)}')">&#x2398; Duplicate</button> <button class="proj-act del" title="Delete project" onclick="event.stopPropagation();openDeleteProject('${esc(p.id)}')">Delete</button></td>
     </tr>`).join('');
   const th=(key,txt,cls)=>`<th class="sortable${cls?' '+cls:''}" data-sort="${key}" onclick="setSort('projects','${key}')">${txt}<span class="sort-arrow"></span></th>`;
   const empty=!shown.length?`<div class="picker-empty">${sel.value?'No projects with this number.':'No projects yet. Use + New project to add one.'}</div>`:'';
@@ -936,6 +957,98 @@ async function saveProjectEdit(){
   }catch(e){ setSyncing('error'); toast('Update failed: '+e.message); }
   finally{ btn.disabled=false; }
 }
+/* ── Project duplicate ──
+   Copies a project and its task sheets into a NEW project file. The original file is only ever read.
+   The planned content is kept; anything recorded once a sheet was issued is cleared by blankSheetCopy(). */
+let dupProjId=null;
+function openDuplicateProject(id){
+  const p=projects.find(x=>x.id===id); if(!p) return;
+  dupProjId=id;
+  const n=p.sheetCount||0;
+  document.getElementById('cp-summary').innerHTML=`Copying <b>${esc(p.name||'Unnamed')}</b><br>${n} task sheet${n!==1?'s':''}`;
+  document.getElementById('cp-num').value=String(p.num||p.code||'').replace(/^P/i,'');
+  document.getElementById('cp-name').value=(p.name||'')+' (copy)';
+  document.getElementById('cp-desc').value=p.desc||'';
+  dupPreview(); openModal('modal-dup-proj');
+  const el=document.getElementById('cp-num'); el.focus(); el.select();
+}
+// Keep the number at the start of the name in step with the project number
+function dupNumChanged(){
+  const num=document.getElementById('cp-num').value.trim(), el=document.getElementById('cp-name');
+  if(/^\d{4}$/.test(num)) el.value=el.value.replace(/^\s*P?\d{4}(?!\d)/i,num);
+  dupPreview();
+}
+function dupPreview(){
+  const num=document.getElementById('cp-num').value.trim(), name=document.getElementById('cp-name').value.trim(), el=document.getElementById('cp-preview');
+  if(!/^\d{4}$/.test(num)||!name){ el.textContent=''; return; }
+  const prefix=projectPrefix({num,name}), clash=projects.find(p=>projectPrefix(p)===prefix); let k=1; const free=()=>num+'-'+String(k).padStart(2,'0'); while(projects.some(p=>projectPrefix(p)===free())) k++;
+  el.style.color=clash?'#c0392b':'#2e6b1a';
+  el.textContent=clash?`Task sheets will be numbered ${prefix}-001 etc, the same as "${clash.name}". To avoid two sheets with the same number, change the project number or start the name with a different 6-digit code, eg ${free()}.`:`Task sheets will be numbered ${prefix}-001 etc.`;
+}
+function blankSheetCopy(r,proj,st){
+  const c=JSON.parse(JSON.stringify(r));
+  const wipe=v=>/^\s*n\/?a\s*$/i.test(v||'')?v:''; // "N/A" is part of the plan, so it stays
+  ['scans','scanFileId','scanFileName','deleted','deletedAt','deletedBy'].forEach(k=>delete c[k]);
+  c.id=Date.now()+'_'+Math.random().toString(36).slice(2);
+  c.projNo=proj.num; c.projName=proj.name;
+  c.issues=[];
+  if(c.status!=='provisional') c.status='open';
+  ['issueDate','finishDate','feedback','opName','opDate','tlName','tlDate'].forEach(k=>c[k]='');
+  ['measuredWt','resinTrace','hardTrace'].forEach(k=>c[k]=wipe(c[k]));
+  c.qa=(c.qa||[]).map(q=>({...q,date:'',results:''}));
+  c.ops=(c.ops||[]).map(o=>({...o,opInit:'',qaInit:'',date:''}));
+  ['matLeft','matRight'].forEach(k=>c[k]=(c[k]||[]).map(m=>({...m,trace:wipe(m.trace),amount:wipe(m.amount)})));
+  c.createdAt=c.updatedAt=st.at; c.createdBy=c.updatedBy=st.by; c.createdByName=currentUser.name||currentUser.email||'Unknown';
+  return c;
+}
+function copyProjectSheets(list,proj,st){
+  const src=liveOf(list), prefix=projectPrefix(proj), out=src.map(r=>blankSheetCopy(r,proj,st));
+  // Each sheet keeps its own sequence number under the new prefix, eg 0183-TS-004 becomes 0301-004.
+  // Oldest first (new sheets are added at the top), so if two share a number the older one keeps it.
+  const used=new Set(), renamed=new Map(), later=[];
+  const give=(i,n)=>{ used.add(n); out[i].docNum=prefix+'-'+String(n).padStart(3,'0'); const old=String(src[i].docNum||'').trim().toUpperCase(); if(old&&!renamed.has(old)) renamed.set(old,out[i].docNum); };
+  for(let i=src.length-1;i>=0;i--){
+    const m=String(src[i].docNum||'').trim().match(/-(\d{1,4})$/), n=m?parseInt(m[1],10):0;
+    if(n&&!used.has(n)) give(i,n); else later.push(i);
+  }
+  later.forEach(i=>give(i,Math.max(0,...used)+1));
+  // Point references between sheets (eg "Task sheets to complete before starting") at the new numbers
+  const relink=t=>String(t||'').replace(/\w+(?:-\w+)+/g,x=>renamed.get(x.toUpperCase())||x);
+  out.forEach(c=>{ ['prereq','addSheets','special'].forEach(k=>c[k]=relink(c[k])); c.ops.forEach(o=>o.desc=relink(o.desc)); });
+  return out;
+}
+async function duplicateProject(){
+  const val=i=>document.getElementById(i).value.trim(), num=val('cp-num'), name=val('cp-name'), desc=val('cp-desc');
+  if(!/^\d{4}$/.test(num)){ toast('Enter a 4-digit project number'); return; }
+  if(!name){ toast('Enter a project name'); return; }
+  const btn=document.getElementById('cp-create-btn'); if(btn.disabled) return;
+  btn.disabled=true; btn.textContent='Duplicating…'; setSyncing('syncing');
+  let proj=null, fileId=null;
+  try{
+    await ensureAuth(); await freshIndex();
+    const src=projects.find(x=>x.id===dupProjId);
+    if(!src) throw new Error('Project no longer exists');
+    // Same number and name would also share a Drive scan folder, so the copy must be named differently
+    const key=p=>(String(p.num||p.code||'').replace(/^P/i,'')+'-'+String(p.name||'').replace(/[^a-zA-Z0-9]/g,'-')).toLowerCase();
+    if(projects.some(p=>key(p)===key({num,name}))) throw new Error('A project with this number and name already exists');
+    const st=stamp(), now=Date.now(), id='proj_'+now, filename=`FM_Project_${num}_${name.replace(/[^a-zA-Z0-9]/g,'_')}_${now}.json`;
+    const recs=copyProjectSheets(await readProjectRecords(src.fileId),{num,name},st);
+    fileId=await driveCreate(filename,{records:recs,projectId:id,createdAt:st.at,createdBy:st.by,copiedFrom:src.fileId},folderId);
+    const count=s=>recs.filter(r=>r.status===s).length;
+    proj={id,code:num,num,name,desc,fileId,filename,sheetCount:recs.length,openCount:count('open'),provCount:count('provisional'),doneCount:0,createdAt:st.at,createdBy:currentUser.name||st.by,updatedAt:st.at};
+    await updateIndex(()=>{ const i=projects.findIndex(p=>p.fileId===fileId); if(i>=0) projects[i]=proj; else projects.push(proj); });
+    setSyncing('synced'); closeModal('modal-dup-proj');
+    toast(`Project duplicated with ${recs.length} task sheet${recs.length!==1?'s':''}`); loadProject(proj);
+  }catch(e){
+    setSyncing('error');
+    const msg=e.message||(e.result&&e.result.error&&e.result.error.message)||'unknown error';
+    // The file exists but the list was not updated: loadIndex() adds it on the next load, so do not invite a second copy
+    if(fileId){ closeModal('modal-dup-proj'); toast('Copy saved, but the project list did not update. Reload the page to see it.'); }
+    else toast('Duplicate failed: '+msg);
+  }
+  finally{ btn.disabled=false; btn.textContent='Duplicate project'; }
+}
+
 function openDeleteProject(id){
   const p=projects.find(x=>x.id===id); if(!p) return;
   delProjId=id;
@@ -1830,7 +1943,7 @@ function openModal(id){ document.getElementById(id).classList.add('open'); }
 function closeModal(id){ document.getElementById(id).classList.remove('open'); }
 function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2400); }
 
-['modal-new-proj','modal-detail','modal-issue','modal-return'].forEach(id=>{ document.getElementById(id).addEventListener('click',function(e){ if(e.target===this) closeModal(id); }); });
+['modal-new-proj','modal-dup-proj','modal-detail','modal-issue','modal-return'].forEach(id=>{ document.getElementById(id).addEventListener('click',function(e){ if(e.target===this) closeModal(id); }); });
 </script>
 </body>
 </html>
