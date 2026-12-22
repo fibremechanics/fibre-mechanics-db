@@ -209,7 +209,7 @@ th.sortable.sorted{color:#333;}
   @page{size:A4 portrait;margin:8mm 10mm 8mm 10mm;}
   *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;color-adjust:exact!important;}
   body,html{margin:0;padding:0;background:#fff!important;}
-  body>.app,#modal-new-proj,#modal-edit-proj,#modal-dup-proj,#modal-del-proj,#modal-issue,#modal-return,.toast{display:none!important;}
+  body>.app,#modal-new-proj,#modal-edit-proj,#modal-dup-proj,#modal-ca-job,#modal-del-proj,#modal-issue,#modal-return,.toast{display:none!important;}
   .detail-modal-bg{display:none!important;}
   #print-sheet{display:block!important;width:100%;margin:0;padding:0;}
 }
@@ -473,6 +473,7 @@ th.sortable.sorted{color:#333;}
           <option value="provisional">Provisional</option>
           <option value="complete">Complete</option>
         </select>
+        <button class="btn" title="Set the Cloudattend job on every task sheet in this project" onclick="openSetCaJob()">Set Cloudattend job</button>
         <button class="btn" onclick="loadProject(currentProject,true)">&#8635; Refresh</button>
       </div>
       <div id="rec-loading" style="display:none;" class="empty"><div class="spinner"></div></div>
@@ -615,6 +616,25 @@ th.sortable.sorted{color:#333;}
   </div>
 </div>
 
+<!-- SET CLOUDATTEND JOB MODAL -->
+<div class="modal-bg" id="modal-ca-job">
+  <div class="modal">
+    <div class="modal-head"><h3>Set Cloudattend job</h3><button class="modal-close" onclick="closeModal('modal-ca-job')">&times;</button></div>
+    <div class="modal-body">
+      <div class="fg" style="gap:11px;">
+        <div class="field full"><label>New Cloudattend job</label><input id="cj-job" type="text" autocomplete="off"></div>
+      </div>
+      <div style="font-size:12px;color:#c0392b;margin:10px 0;line-height:1.5;" id="cj-note"></div>
+      <div style="font-size:12px;font-weight:600;margin-bottom:4px;">Current values that will be replaced</div>
+      <div id="cj-current" style="font-size:12px;color:#666;line-height:1.7;max-height:180px;overflow-y:auto;"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeModal('modal-ca-job')">Cancel</button>
+      <button class="btn btn-primary" id="cj-save-btn" onclick="saveCaJob()">Update all sheets</button>
+    </div>
+  </div>
+</div>
+
 <!-- DELETE PROJECT MODAL (two-step) -->
 <div class="modal-bg" id="modal-del-proj">
   <div class="modal">
@@ -662,7 +682,7 @@ th.sortable.sorted{color:#333;}
 <div id="print-sheet"></div>
 
 <script>
-const APP_VERSION = '1.6.0';
+const APP_VERSION = '1.7.0';
 const SHARED_FOLDER_ID  = '1MoCgykHoxvkCT-PNgoxxqtkAz6Q-ovTL';
 const SHARED_INDEX_ID   = '1G4hRf6LlYqDh_fpTgYKuK2OexpByRQ1z';
 const BUILD_DATE = '22 Dec 2026';
@@ -1791,6 +1811,35 @@ async function deleteSheet(){
 }
 
 
+/* ── Set the Cloudattend job on every sheet in the open project ── */
+function openSetCaJob(){
+  if(!records.length){ toast('No task sheets in this project'); return; }
+  const counts=new Map(); records.forEach(r=>{ const k=(r.caJob||'').trim(); counts.set(k,(counts.get(k)||0)+1); });
+  const n=records.length, out=records.filter(r=>r.issues&&r.issues.some(i=>!i.returnedDate)).length;
+  document.getElementById('cj-current').innerHTML=[...counts].sort((a,b)=>b[1]-a[1]).map(([k,c])=>`<div>${k?esc(k):'<i>(blank)</i>'} &middot; ${c} sheet${c!==1?'s':''}</div>`).join('');
+  document.getElementById('cj-note').textContent=`This changes ${n===1?'the 1 task sheet':'all '+n+' task sheets'} in this project, whatever search or filter is showing. It cannot be undone.`+(out?` ${out} ${out===1?'is':'are'} currently issued, so the printed ${out===1?'copy':'copies'} will still show the old job.`:'');
+  document.getElementById('cj-save-btn').textContent=n===1?'Update 1 sheet':'Update all '+n+' sheets';
+  document.getElementById('cj-job').value='';
+  openModal('modal-ca-job'); document.getElementById('cj-job').focus();
+}
+async function saveCaJob(){
+  const job=document.getElementById('cj-job').value.trim();
+  if(!job){ toast('Enter the Cloudattend job'); return; }
+  const btn=document.getElementById('cj-save-btn'); if(btn.disabled||saving) return;
+  btn.disabled=true; saving=true; setSyncing('syncing');
+  try{
+    const st=stamp();
+    const n=await updateRecords(list=>{
+      const ch=liveOf(list).filter(r=>r.caJob!==job);
+      ch.forEach(r=>{ r.caJob=job; r.updatedAt=st.at; r.updatedBy=st.by; });
+      return ch.length;
+    });
+    closeModal('modal-ca-job'); renderRecords();
+    toast(n?`Cloudattend job set on ${n} task sheet${n!==1?'s':''}`:'All sheets already had this job');
+  }catch(e){ setSyncing('error'); toast('Update failed: '+(e.message||(e.result&&e.result.error&&e.result.error.message)||'unknown error')); }
+  finally{ btn.disabled=false; saving=false; }
+}
+
 async function duplicateSheet(id){
   const r=records.find(x=>x.id==id); if(!r) return;
   // Deep copy, strip issue history, assign new id and auto doc number
@@ -1943,7 +1992,7 @@ function openModal(id){ document.getElementById(id).classList.add('open'); }
 function closeModal(id){ document.getElementById(id).classList.remove('open'); }
 function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2400); }
 
-['modal-new-proj','modal-dup-proj','modal-detail','modal-issue','modal-return'].forEach(id=>{ document.getElementById(id).addEventListener('click',function(e){ if(e.target===this) closeModal(id); }); });
+['modal-new-proj','modal-dup-proj','modal-ca-job','modal-detail','modal-issue','modal-return'].forEach(id=>{ document.getElementById(id).addEventListener('click',function(e){ if(e.target===this) closeModal(id); }); });
 </script>
 </body>
 </html>
